@@ -1,115 +1,136 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { birthdayConfig, Adventure } from '../data/birthdayConfig';
-import { Sparkles, Compass, Eye, X } from 'lucide-react';
-import confetti from 'canvas-confetti';
+import { Sparkles, X } from 'lucide-react';
 
 export const AdventureCollection: React.FC = () => {
-  const [revealedIds, setRevealedIds] = useState<string[]>([]);
-  const [selectedAdventure, setSelectedAdventure] = useState<Adventure | null>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [lightboxImg, setLightboxImg] = useState<string | null>(null);
+  const items = birthdayConfig.adventures;
+  const touchStartX = useRef<number>(0);
 
-  const toggleReveal = (id: string) => {
-    if (!revealedIds.includes(id)) {
-      setRevealedIds([...revealedIds, id]);
-      confetti({ particleCount: 50, spread: 60, origin: { y: 0.6 } });
+  // Fully automatic continuous scroll every 3 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex(prev => (prev + 1) % items.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [items.length]);
+
+  const handleTouchStart = (e: React.TouchEvent | React.MouseEvent) => {
+    touchStartX.current = 'touches' in e ? e.touches[0].clientX : e.clientX;
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent | React.MouseEvent) => {
+    const endX = 'changedTouches' in e ? e.changedTouches[0].clientX : e.clientX;
+    const diff = touchStartX.current - endX;
+    if (diff > 50) {
+      setCurrentIndex(prev => (prev + 1) % items.length);
+    } else if (diff < -50) {
+      setCurrentIndex(prev => (prev - 1 + items.length) % items.length);
     }
   };
 
   return (
-    <section className="py-24 px-6 bg-gradient-to-b from-[#FFF9FC] to-[#FCE4EC] text-slate-800 relative">
-      <div className="max-w-6xl mx-auto space-y-16">
+    <section className="py-24 px-4 bg-gradient-to-b from-pink-50 via-white to-pink-50 text-slate-800 relative overflow-hidden">
+      {/* Background ambient glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-pink-200/40 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div className="max-w-6xl mx-auto space-y-12 relative z-10">
+        {/* Header */}
         <div className="text-center space-y-3">
-          <span className="text-xs font-semibold tracking-widest text-pink-600 uppercase">
-            ANIME ADVENTURE CHAPTERS
-          </span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100 border border-pink-200 text-pink-700 text-xs font-semibold tracking-wider uppercase shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-pink-500" />
+            <span>ANIME ADVENTURE CHAPTERS</span>
+          </div>
           <h2 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900">
             Your Very Own Adventures
           </h2>
-          <p className="text-slate-600 text-sm md:text-base max-w-xl mx-auto">
-            Click any adventure card below to reveal the anime artwork and magical story details!
-          </p>
         </div>
 
-        {/* Adventures Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {birthdayConfig.adventures.map((adventure: Adventure) => {
-            const isRevealed = revealedIds.includes(adventure.id);
+        {/* 3D Coverflow Carousel Container */}
+        <div 
+          className="relative h-[560px] md:h-[620px] flex items-center justify-center select-none"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onMouseDown={handleTouchStart}
+          onMouseUp={handleTouchEnd}
+        >
+          {items.map((item, index) => {
+            let offset = index - currentIndex;
+            if (offset < -Math.floor(items.length / 2)) offset += items.length;
+            if (offset > Math.floor(items.length / 2)) offset -= items.length;
+
+            const absOffset = Math.abs(offset);
+            const isActive = offset === 0;
+
+            const translateX = offset * 240;
+            const translateZ = -absOffset * 100;
+            const rotateY = offset * -20;
+            const scale = isActive ? 1 : Math.max(0.75, 1 - absOffset * 0.15);
+            const opacity = absOffset > 2 ? 0 : Math.max(0.35, 1 - absOffset * 0.3);
+            const zIndex = 50 - absOffset;
+
             return (
               <div
-                key={adventure.id}
-                onClick={() => toggleReveal(adventure.id)}
-                className="group bg-white rounded-3xl overflow-hidden shadow-lg border border-pink-100 hover:shadow-2xl transition-all duration-300 cursor-pointer flex flex-col justify-between relative"
+                key={item.id}
+                onClick={() => {
+                  if (isActive) {
+                    setLightboxImg(item.image);
+                  } else {
+                    setCurrentIndex(index);
+                  }
+                }}
+                className={`absolute transition-all duration-700 ease-out cursor-pointer group ${
+                  isActive ? 'pointer-events-auto' : 'pointer-events-auto hover:opacity-90'
+                }`}
+                style={{
+                  transform: `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
+                  opacity: opacity,
+                  zIndex: zIndex,
+                  perspective: '1200px',
+                }}
               >
-                <div>
-                  <div className="relative overflow-hidden aspect-[4/3] bg-pink-900/10">
-                    {isRevealed ? (
-                      <img
-                        src={adventure.image}
-                        alt={adventure.title}
-                        className="w-full h-full object-cover animate-fade-in"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 flex flex-col items-center justify-center p-6 bg-gradient-to-br from-purple-900/80 to-pink-900/80 text-white text-center">
-                        <Eye className="w-10 h-10 mb-2 text-yellow-300 animate-pulse" />
-                        <span className="font-bold text-sm">Click to Reveal Artwork ✨</span>
-                      </div>
-                    )}
-                    <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-pink-600 shadow">
-                      Chapter {adventure.id}
-                    </div>
+                <div className={`w-[240px] md:w-[280px] aspect-[9/16] rounded-3xl overflow-hidden bg-slate-950 border-2 transition-all duration-500 shadow-2xl ${
+                  isActive 
+                    ? 'border-pink-400 shadow-[0_0_50px_rgba(244,114,182,0.4)] ring-4 ring-pink-300/30' 
+                    : 'border-pink-200/50 shadow-md'
+                }`}>
+                  <div className="w-full h-full relative bg-slate-950 flex items-center justify-center overflow-hidden rounded-3xl">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 rounded-3xl"
+                    />
                   </div>
 
-                  <div className="p-6 space-y-2">
-                    <h3 className="text-xl font-bold text-slate-900 group-hover:text-pink-600 transition">
-                      {adventure.title}
+                  {/* Gradient overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-90 pointer-events-none rounded-3xl"></div>
+
+                  {/* Title on Card */}
+                  <div className="absolute bottom-0 inset-x-0 p-5 text-center space-y-1 z-10">
+                    <h3 className="text-base md:text-lg font-bold text-white drop-shadow-md">
+                      {item.title}
                     </h3>
-                    <p className="text-slate-600 text-xs md:text-sm leading-relaxed">
-                      {adventure.description}
-                    </p>
                   </div>
-                </div>
-
-                <div className="p-6 pt-0 flex items-center justify-between text-xs font-semibold text-pink-600">
-                  <span>{isRevealed ? 'Revealed ✓' : 'Click to Reveal'}</span>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setSelectedAdventure(adventure);
-                    }}
-                    className="underline hover:text-pink-800"
-                  >
-                    View Details
-                  </button>
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* Adventure Detail Modal */}
-        {selectedAdventure && (
-          <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4">
-            <div className="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-pink-200 animate-fade-in relative">
+        {/* Lightbox Modal */}
+        {lightboxImg && (
+          <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+            <div className="relative max-w-3xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-pink-200 animate-fade-in">
               <button
-                onClick={() => setSelectedAdventure(null)}
-                className="absolute top-4 right-4 z-10 bg-pink-100 text-pink-600 p-2 rounded-full hover:bg-pink-200 transition"
+                onClick={() => setLightboxImg(null)}
+                className="absolute top-4 right-4 z-10 bg-black/60 text-white p-3 rounded-full hover:bg-black/90 transition shadow-lg"
               >
-                <X className="w-5 h-5" />
+                <X className="w-6 h-6" />
               </button>
 
-              <div className="aspect-[16/9] relative">
-                <img src={selectedAdventure.image} alt={selectedAdventure.title} className="w-full h-full object-cover" />
-              </div>
-
-              <div className="p-8 space-y-4">
-                <div className="flex items-center gap-2 text-xs font-bold text-pink-600 uppercase tracking-wider">
-                  <Compass className="w-4 h-4" />
-                  <span>Adventure Chapter {selectedAdventure.id}</span>
-                </div>
-                <h3 className="text-2xl font-black text-slate-900">{selectedAdventure.title}</h3>
-                <p className="text-slate-700 text-sm leading-relaxed">{selectedAdventure.details}</p>
-                <div className="pt-4 border-t border-slate-100 text-xs text-slate-400">
-                  Dedicated to {birthdayConfig.recipientName} 🌸
-                </div>
+              <div className="max-h-[90vh] flex items-center justify-center p-4 bg-slate-950">
+                <img src={lightboxImg} alt="Jensi Anime Full View" className="max-h-[85vh] w-auto object-contain rounded-2xl shadow-2xl" />
               </div>
             </div>
           </div>

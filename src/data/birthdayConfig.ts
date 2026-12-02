@@ -10,18 +10,16 @@ export interface Chapter {
 export interface Adventure {
   id: string;
   title: string;
-  description: string;
   image: string;
-  details: string;
 }
 
 export const birthdayConfig = {
   recipientName: "Jensi",
   websiteTitle: "A Magical Birthday Journey for Jensi",
-  mainGreeting: "Happy Birthday, Jensi!",
+  mainGreeting: "Happy Birthday, Jensi",
   subtitle: "Today, the universe has created a little extra magic just for you.",
 
-  letterContent: `Dear Jensi,
+  letterContent: `Hi Jensi !!!,
 
 Happy Birthday!
 
@@ -37,85 +35,120 @@ Never stop smiling, dreaming, and being the wonderful person you are.
 
 Wishing you a lifetime of happiness and unforgettable adventures.
 
-Happy Birthday, Jensi! 🌸`,
+Happy Birthday, Jensi! 🌸
+
+~ For Jensi 🌸`,
 
   chapters: [
     {
       id: '01',
       number: 'Chapter 01',
-      title: 'The Beginning of Magic',
-      description: 'Every great anime story starts with a spark of wonder. On this day, a truly remarkable soul entered the world to bring joy and light to everyone around her.',
-      date: 'Spring Blossom',
-      image: '/src/assets/images/anime_story_arc_1796242048249.jpg'
+      title: 'School Life',
+      description: 'The sweet beginnings of friendship, laughter, and unforgettable classroom memories.',
+      date: 'Early Days',
+      image: '/assets/aistudio/SchoolLife_89381ea7.png'
     },
     {
       id: '02',
       number: 'Chapter 02',
-      title: 'Beautiful Memories',
-      description: 'Like petals dancing on a gentle breeze, every shared smile, kind word, and unforgettable laugh creates a tapestry of timeless moments.',
-      date: 'Golden Hour',
-      image: '/src/assets/images/anime_sakura_hero_1796242047273.jpg'
+      title: 'College Life',
+      description: 'Chasing dreams, campus adventures, and bonds that last a lifetime.',
+      date: 'Golden Years',
+      image: '/assets/aistudio/College_life_59ef8ba6.png'
     },
     {
       id: '03',
       number: 'Chapter 03',
-      title: 'Little Adventures',
-      description: 'Exploring new horizons with courage and curiosity. Every journey is made brighter by your vibrant spirit and infectious enthusiasm.',
-      date: 'Endless Skies',
-      image: '/src/assets/images/anime_kyoto_walk_1796242048403.jpg'
+      title: 'Work Life',
+      description: 'Stepping into new challenges with grace, passion, and incredible achievements.',
+      date: 'Professional Journey',
+      image: '/assets/aistudio/Office_Life_14368281.png'
     },
     {
       id: '04',
       number: 'Chapter 04',
-      title: 'Endless Laughter',
-      description: 'Finding joy in the simplest things and sharing warmth with friends and family. Your laughter is like music that heals the soul.',
-      date: 'Twilight Glow',
-      image: '/src/assets/images/anime_main_character_1796242048119.jpg'
+      title: 'On Going',
+      description: 'The best adventure is still unfolding. Every single day brings new magic!',
+      date: 'Present & Beyond',
+      image: '/assets/aistudio/OnGoing_27273ad3.png'
     }
   ] as Chapter[],
 
   adventures: [
     {
       id: '1',
-      title: 'Sakura Dreams',
-      description: 'A peaceful stroll beneath endless blooming cherry blossoms in spring.',
-      image: '/src/assets/images/anime_sakura_hero_1796242047273.jpg',
-      details: 'Walking under a canopy of pink petals where time slows down and every breath feels light and magical.'
+      title: 'Sakura Street Stroll',
+      image: '/assets/aistudio/Gemini_Generated_Image_347lim347lim347l_72cd58a4.png'
     },
     {
       id: '2',
-      title: 'A Walk Through Kyoto',
-      description: 'Discovering traditional wooden pathways and glowing paper lanterns at twilight.',
-      image: '/src/assets/images/anime_kyoto_walk_1796242048403.jpg',
-      details: 'Immersed in timeless architecture, gentle river reflections, and the soft hum of evening cicadas.'
+      title: 'Summer Breeze Sarong',
+      image: '/assets/aistudio/Gemini_Generated_Image_vrvsytvrvsytvrvs_32f1cc88.png'
     },
     {
       id: '3',
-      title: 'Under the Starry Sky',
-      description: 'Stargazing on a warm summer evening with a constellation of dreams above.',
-      image: '/src/assets/images/anime_main_character_1796242048119.jpg',
-      details: 'Making wishes upon shooting stars and whispering hopes for the wonderful year ahead.'
+      title: 'Grand Line Voyager',
+      image: '/assets/aistudio/Gemini_Generated_Image_c6huvlc6huvlc6hu_df046b62.png'
     },
     {
       id: '4',
-      title: 'The Magical Lantern Festival',
-      description: 'Releasing glowing paper lanterns into the night sky carrying heartfelt wishes.',
-      image: '/src/assets/images/anime_story_arc_1796242048249.jpg',
-      details: 'Watching hundreds of flickering lights ascend towards the milky way, symbolizing dreams taking flight.'
+      title: 'Peaceful Shrine Maiden',
+      image: '/assets/aistudio/Gemini_Generated_Image_g9gyyfg9gyyfg9gy_33d1904e.png'
     },
     {
       id: '5',
-      title: 'A Journey Beyond the Clouds',
-      description: 'Soaring high above emerald mountains into a realm of limitless potential.',
-      image: '/src/assets/images/anime_sakura_hero_1796242047273.jpg',
-      details: 'Embracing adventure with an open heart and the fearless confidence of a true main character.'
+      title: 'Striped Tee & Crocs',
+      image: '/assets/aistudio/Gemini_Generated_Image_sshfhmsshfhmsshf_31952edb.png'
     },
     {
-      id: '6',
-      title: 'The Next Beautiful Chapter',
-      description: 'Turning the page to a brand new year filled with joy, success, and love.',
-      image: '/src/assets/images/anime_gift_box_1796242048048.jpg',
-      details: 'The adventure has only just begun. Here is to making this year your absolute masterpiece!'
+      id: '7',
+      title: 'Academy Sailor Uniform',
+      image: '/assets/aistudio/Gemini_Generated_Image_gm35jxgm35jxgm35_a30ca806.png'
+    },
+    {
+      id: '8',
+      title: 'Stella Star Elite Dress',
+      image: '/assets/aistudio/Gemini_Generated_Image_6ikuv96ikuv96iku_745cc0cf.png'
+    },
+    {
+      id: '9',
+      title: 'Zero Two Elite Cadet',
+      image: '/assets/aistudio/Gemini_Generated_Image_zcz6rfzcz6rfzcz6_e399c3fc.png'
+    },
+    {
+      id: '10',
+      title: 'Cozy Orange Zip Hoodie',
+      image: '/assets/aistudio/Gemini_Generated_Image_e9udnxe9udnxe9ud_25a084d9.png'
+    },
+    {
+      id: '11',
+      title: 'Teal Hoodie & Tie',
+      image: '/assets/aistudio/Gemini_Generated_Image_krjiqxkrjiqxkrji_041a9d34.png'
+    },
+    {
+      id: '12',
+      title: 'Ronin Samurai Kimono',
+      image: '/assets/aistudio/Gemini_Generated_Image_lg9gk7lg9gk7lg9g_0ecc5600.png'
+    },
+    {
+      id: '13',
+      title: 'Butterfly Hashira Haori',
+      image: '/assets/aistudio/Gemini_Generated_Image_a4vztra4vztra4vz_9d79a0a3.png'
+    },
+    {
+      id: '14',
+      title: 'Hidden Leaf Ninja',
+      image: '/assets/aistudio/Gemini_Generated_Image_ncb9hyncb9hyncb9_93a85cba.png'
+    },
+    {
+      id: '15',
+      title: 'Love Hashira Uniform',
+      image: '/assets/aistudio/Gemini_Generated_Image_bwromwbwromwbwro_177f7b76.png'
+    },
+    {
+      id: '16',
+      title: 'Leaf Village Track Jacket',
+      image: '/assets/aistudio/Gemini_Generated_Image_o1bo14o1bo14o1bo_2a5cf46f.png'
     }
   ] as Adventure[],
 

@@ -55,7 +55,7 @@ export const BirthdayLetter: React.FC = () => {
           </div>
         ) : (
           /* Opened Letter Modal / Card */
-          <div className="bg-[#FFF9FC] text-slate-800 p-8 md:p-12 rounded-3xl shadow-2xl border-4 border-pink-200 relative text-left animate-fade-in">
+          <div className="bg-[#FFF9FC] text-slate-800 p-8 md:p-12 rounded-3xl shadow-2xl border-4 border-pink-300 relative text-left animate-fade-in">
             <button 
               onClick={() => setIsOpen(false)}
               className="absolute top-4 right-4 bg-pink-100 text-pink-600 p-2 rounded-full hover:bg-pink-200 transition"
@@ -66,18 +66,14 @@ export const BirthdayLetter: React.FC = () => {
 
             <div className="flex items-center gap-2 mb-6 text-pink-600">
               <Heart className="w-5 h-5 fill-pink-500" />
-              <span className="font-bold tracking-wide text-xs uppercase">Special Birthday Parchement</span>
+              <span className="font-bold tracking-wide text-xs uppercase">A Little Letter From the Heart</span>
             </div>
 
-            <div className="font-serif text-base md:text-lg leading-relaxed whitespace-pre-line text-slate-700 min-h-[260px]">
+            <div className="font-serif text-base md:text-lg leading-relaxed whitespace-pre-line text-slate-700 min-h-[300px]">
               {displayedText}
               {displayedText.length < fullText.length && (
                 <span className="inline-block w-2 h-5 bg-pink-500 ml-1 animate-pulse"></span>
               )}
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-pink-100 flex justify-end items-center text-xs text-slate-400">
-              <span className="font-bold text-pink-600 text-sm">~ For {birthdayConfig.recipientName} 🌸</span>
             </div>
           </div>
         )}

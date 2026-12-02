@@ -25,14 +25,14 @@ export const HeroSection: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-[#171B3D]/80 via-transparent to-[#171B3D]/80"></div>
       </div>
 
-      {/* Hero Content */}
+      {/* Hero Section Content */}
       <div className="relative z-10 max-w-4xl mx-auto px-6 text-center space-y-6 pt-16">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-pink-200 text-xs font-semibold tracking-wider uppercase shadow-lg">
           <Sparkles className="w-3.5 h-3.5 text-yellow-300 animate-spin" />
-          <span>A SPECIAL DAY HAS ARRIVED</span>
+          <span>The Best BabySitter</span>
         </div>
 
-        <h1 className="text-5xl md:text-7xl font-black tracking-tight drop-shadow-lg bg-gradient-to-r from-white via-pink-100 to-pink-300 bg-clip-text text-transparent">
+        <h1 className="text-4xl md:text-7xl font-black tracking-tight drop-shadow-lg bg-gradient-to-r from-pink-300 via-purple-300 to-pink-200 bg-clip-text text-transparent">
           {birthdayConfig.mainGreeting}
         </h1>
 
