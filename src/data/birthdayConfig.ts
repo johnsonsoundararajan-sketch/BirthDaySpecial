@@ -19,7 +19,7 @@ export const birthdayConfig = {
   mainGreeting: "Happy Birthday, Jensi",
   subtitle: "Today, the universe has created a little extra magic just for you.",
 
-  letterContent: `Hi Jensi !!!,
+  letterContent: `Hiii Jensi !!!,
 
 Happy Birthday!
 
