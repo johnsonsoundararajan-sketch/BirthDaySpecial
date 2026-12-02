@@ -1,0 +1,5 @@
+{
+  "name": "BirthDaySpecial",
+  "description": "An interactive and delightful birthday celebration app with custom greeting cards, memory walls, interactive cake blowing, and fun birthday trivia.",
+  "capabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
