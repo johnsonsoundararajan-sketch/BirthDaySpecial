@@ -24,16 +24,17 @@ export const BirthdayLetter: React.FC = () => {
   }, [isOpen, fullText]);
 
   return (
-    <section className="py-24 px-6 bg-gradient-to-b from-[#171B3D] to-[#30245C] text-white relative overflow-hidden">
+    <section className="py-24 px-6 bg-gradient-to-b from-pink-50 via-white to-pink-50 text-slate-800 relative overflow-hidden">
       <div className="max-w-3xl mx-auto text-center space-y-12">
         <div className="space-y-3">
-          <span className="text-xs font-semibold tracking-widest text-pink-300 uppercase">
-            A HEARTFELT MESSAGE
-          </span>
-          <h2 className="text-3xl md:text-5xl font-black tracking-tight">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100 border border-pink-200 text-pink-700 text-xs font-semibold tracking-wider uppercase shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-pink-500" />
+            <span>A HEARTFELT MESSAGE</span>
+          </div>
+          <h2 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900">
             A Little Letter From the Heart
           </h2>
-          <p className="text-pink-200/80 text-sm md:text-base">
+          <p className="text-slate-600 text-sm md:text-base">
             Click the envelope below to open your personalized birthday parchment.
           </p>
         </div>
@@ -42,7 +43,7 @@ export const BirthdayLetter: React.FC = () => {
         {!isOpen ? (
           <div 
             onClick={() => setIsOpen(true)}
-            className="group cursor-pointer inline-flex flex-col items-center justify-center bg-gradient-to-tr from-pink-600 to-purple-600 p-8 rounded-3xl shadow-2xl hover:scale-105 transition-all duration-300 border border-pink-400/40 relative"
+            className="group cursor-pointer inline-flex flex-col items-center justify-center bg-gradient-to-tr from-pink-500 via-rose-500 to-purple-600 text-white p-8 rounded-3xl shadow-2xl hover:scale-105 transition-all duration-300 border border-pink-400/40 relative"
           >
             <div className="absolute -top-3 -right-3 w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-slate-900 shadow-lg animate-bounce">
               <Sparkles className="w-4 h-4" />
@@ -51,7 +52,7 @@ export const BirthdayLetter: React.FC = () => {
               <Mail className="w-10 h-10 text-white animate-pulse" />
             </div>
             <span className="font-bold text-lg tracking-wide">Open Your Letter 💌</span>
-            <span className="text-xs text-pink-200 mt-1">Prepared exclusively for {birthdayConfig.recipientName}</span>
+            <span className="text-xs text-pink-100 mt-1">Prepared exclusively for {birthdayConfig.recipientName}</span>
           </div>
         ) : (
           /* Opened Letter Modal / Card */
