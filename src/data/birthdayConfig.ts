@@ -13,6 +13,8 @@ export interface Adventure {
   image: string;
 }
 
+const publicAsset = (path: string) => `${import.meta.env.BASE_URL}assets/aistudio/${path}`;
+
 export const birthdayConfig = {
   recipientName: "Jensi",
   websiteTitle: "A Magical Birthday Journey for Jensi",
@@ -46,7 +48,7 @@ Happy Birthday, Jensi! 🌸
       title: 'School Life',
       description: 'The sweet beginnings of friendship, laughter, and unforgettable classroom memories.',
       date: 'Early Days',
-      image: '/assets/aistudio/SchoolLife_89381ea7.png'
+      image: publicAsset('SchoolLife_89381ea7.png')
     },
     {
       id: '02',
@@ -54,7 +56,7 @@ Happy Birthday, Jensi! 🌸
       title: 'College Life',
       description: 'Chasing dreams, campus adventures, and bonds that last a lifetime.',
       date: 'Golden Years',
-      image: '/assets/aistudio/College_life_59ef8ba6.png'
+      image: publicAsset('College_life_59ef8ba6.png')
     },
     {
       id: '03',
@@ -62,7 +64,7 @@ Happy Birthday, Jensi! 🌸
       title: 'Work Life',
       description: 'Stepping into new challenges with grace, passion, and incredible achievements.',
       date: 'Professional Journey',
-      image: '/assets/aistudio/Office_Life_14368281.png'
+      image: publicAsset('Office_Life_14368281.png')
     },
     {
       id: '04',
@@ -70,7 +72,7 @@ Happy Birthday, Jensi! 🌸
       title: 'On Going',
       description: 'The best adventure is still unfolding. Every single day brings new magic!',
       date: 'Present & Beyond',
-      image: '/assets/aistudio/OnGoing_27273ad3.png'
+      image: publicAsset('OnGoing_27273ad3.png')
     }
   ] as Chapter[],
 
@@ -78,77 +80,77 @@ Happy Birthday, Jensi! 🌸
     {
       id: '1',
       title: 'Sakura Street Stroll',
-      image: '/assets/aistudio/Gemini_Generated_Image_347lim347lim347l_72cd58a4.png'
+      image: publicAsset('Gemini_Generated_Image_347lim347lim347l_72cd58a4.png')
     },
     {
       id: '2',
       title: 'Summer Breeze Sarong',
-      image: '/assets/aistudio/Gemini_Generated_Image_vrvsytvrvsytvrvs_32f1cc88.png'
+      image: publicAsset('Gemini_Generated_Image_vrvsytvrvsytvrvs_32f1cc88.png')
     },
     {
       id: '3',
       title: 'Grand Line Voyager',
-      image: '/assets/aistudio/Gemini_Generated_Image_c6huvlc6huvlc6hu_df046b62.png'
+      image: publicAsset('Gemini_Generated_Image_c6huvlc6huvlc6hu_df046b62.png')
     },
     {
       id: '4',
       title: 'Peaceful Shrine Maiden',
-      image: '/assets/aistudio/Gemini_Generated_Image_g9gyyfg9gyyfg9gy_33d1904e.png'
+      image: publicAsset('Gemini_Generated_Image_g9gyyfg9gyyfg9gy_33d1904e.png')
     },
     {
       id: '5',
       title: 'Striped Tee & Crocs',
-      image: '/assets/aistudio/Gemini_Generated_Image_sshfhmsshfhmsshf_31952edb.png'
+      image: publicAsset('Gemini_Generated_Image_sshfhmsshfhmsshf_31952edb.png')
     },
     {
       id: '7',
       title: 'Academy Sailor Uniform',
-      image: '/assets/aistudio/Gemini_Generated_Image_gm35jxgm35jxgm35_a30ca806.png'
+      image: publicAsset('Gemini_Generated_Image_gm35jxgm35jxgm35_a30ca806.png')
     },
     {
       id: '8',
       title: 'Stella Star Elite Dress',
-      image: '/assets/aistudio/Gemini_Generated_Image_6ikuv96ikuv96iku_745cc0cf.png'
+      image: publicAsset('Gemini_Generated_Image_6ikuv96ikuv96iku_745cc0cf.png')
     },
     {
       id: '9',
       title: 'Zero Two Elite Cadet',
-      image: '/assets/aistudio/Gemini_Generated_Image_zcz6rfzcz6rfzcz6_e399c3fc.png'
+      image: publicAsset('Gemini_Generated_Image_zcz6rfzcz6rfzcz6_e399c3fc.png')
     },
     {
       id: '10',
       title: 'Cozy Orange Zip Hoodie',
-      image: '/assets/aistudio/Gemini_Generated_Image_e9udnxe9udnxe9ud_25a084d9.png'
+      image: publicAsset('Gemini_Generated_Image_e9udnxe9udnxe9ud_25a084d9.png')
     },
     {
       id: '11',
       title: 'Teal Hoodie & Tie',
-      image: '/assets/aistudio/Gemini_Generated_Image_krjiqxkrjiqxkrji_041a9d34.png'
+      image: publicAsset('Gemini_Generated_Image_krjiqxkrjiqxkrji_041a9d34.png')
     },
     {
       id: '12',
       title: 'Ronin Samurai Kimono',
-      image: '/assets/aistudio/Gemini_Generated_Image_lg9gk7lg9gk7lg9g_0ecc5600.png'
+      image: publicAsset('Gemini_Generated_Image_lg9gk7lg9gk7lg9g_0ecc5600.png')
     },
     {
       id: '13',
       title: 'Butterfly Hashira Haori',
-      image: '/assets/aistudio/Gemini_Generated_Image_a4vztra4vztra4vz_9d79a0a3.png'
+      image: publicAsset('Gemini_Generated_Image_a4vztra4vztra4vz_9d79a0a3.png')
     },
     {
       id: '14',
       title: 'Hidden Leaf Ninja',
-      image: '/assets/aistudio/Gemini_Generated_Image_ncb9hyncb9hyncb9_93a85cba.png'
+      image: publicAsset('Gemini_Generated_Image_ncb9hyncb9hyncb9_93a85cba.png')
     },
     {
       id: '15',
       title: 'Love Hashira Uniform',
-      image: '/assets/aistudio/Gemini_Generated_Image_bwromwbwromwbwro_177f7b76.png'
+      image: publicAsset('Gemini_Generated_Image_bwromwbwromwbwro_177f7b76.png')
     },
     {
       id: '16',
       title: 'Leaf Village Track Jacket',
-      image: '/assets/aistudio/Gemini_Generated_Image_o1bo14o1bo14o1bo_2a5cf46f.png'
+      image: publicAsset('Gemini_Generated_Image_o1bo14o1bo14o1bo_2a5cf46f.png')
     }
   ] as Adventure[],
 
