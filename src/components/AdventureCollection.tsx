@@ -1,10 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { birthdayConfig, Adventure } from '../data/birthdayConfig';
-import { Sparkles, X } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 
 export const AdventureCollection: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [lightboxImg, setLightboxImg] = useState<string | null>(null);
   const items = birthdayConfig.adventures;
   const touchStartX = useRef<number>(0);
 
@@ -73,15 +72,9 @@ export const AdventureCollection: React.FC = () => {
             return (
               <div
                 key={item.id}
-                onClick={() => {
-                  if (isActive) {
-                    setLightboxImg(item.image);
-                  } else {
-                    setCurrentIndex(index);
-                  }
-                }}
-                className={`absolute transition-all duration-700 ease-out cursor-pointer group ${
-                  isActive ? 'pointer-events-auto' : 'pointer-events-auto hover:opacity-90'
+                onClick={() => !isActive && setCurrentIndex(index)}
+                className={`absolute transition-all duration-700 ease-out group ${
+                  isActive ? 'cursor-default' : 'cursor-pointer hover:opacity-90'
                 }`}
                 style={{
                   transform: `translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
@@ -118,23 +111,6 @@ export const AdventureCollection: React.FC = () => {
           })}
         </div>
 
-        {/* Lightbox Modal */}
-        {lightboxImg && (
-          <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
-            <div className="relative max-w-3xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl border border-pink-200 animate-fade-in">
-              <button
-                onClick={() => setLightboxImg(null)}
-                className="absolute top-4 right-4 z-10 bg-black/60 text-white p-3 rounded-full hover:bg-black/90 transition shadow-lg"
-              >
-                <X className="w-6 h-6" />
-              </button>
-
-              <div className="max-h-[90vh] flex items-center justify-center p-4 bg-slate-950">
-                <img src={lightboxImg} alt="Jensi Anime Full View" className="max-h-[85vh] w-auto object-contain rounded-2xl shadow-2xl" />
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );

@@ -2,6 +2,7 @@ import React from 'react';
 import { Sparkles, Heart } from 'lucide-react';
 import { birthdayConfig } from '../data/birthdayConfig';
 import confetti from 'canvas-confetti';
+import heroImage from '../assets/images/anime_sakura_hero_1796242047273.jpg';
 
 export const HeroSection: React.FC = () => {
   const handleCelebrate = () => {
@@ -17,7 +18,7 @@ export const HeroSection: React.FC = () => {
       {/* Background Anime Illustration */}
       <div className="absolute inset-0 z-0">
         <img 
-          src="/src/assets/images/anime_sakura_hero_1796242047273.jpg" 
+          src={heroImage}
           alt="Japanese anime cherry blossom scenery" 
           className="w-full h-full object-cover opacity-60 scale-105 animate-pulse duration-[10000ms]"
         />

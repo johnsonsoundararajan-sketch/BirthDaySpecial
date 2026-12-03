@@ -20,7 +20,6 @@ export const MusicPlayer: React.FC = () => {
 
     // Play a gentle soothing chord loop
     const playNote = () => {
-      if (!isPlaying) return;
       try {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
