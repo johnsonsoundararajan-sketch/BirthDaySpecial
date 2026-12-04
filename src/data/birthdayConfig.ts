@@ -85,27 +85,27 @@ Happy birthday, Jensi! 🌸
     {
       id: '2',
       title: 'Happy Birthday',
-      image: publicAsset('Gemini_Generated_Image_vrvsytvrvsytvrvs_32f1cc88.png')
+      image: publicAsset('Gemini_Generated_Image_c6huvlc6huvlc6hu_df046b62.png')
     },
     {
       id: '3',
       title: 'Happy Birthday',
-      image: publicAsset('Gemini_Generated_Image_c6huvlc6huvlc6hu_df046b62.png')
+      image: publicAsset('Gemini_Generated_Image_g9gyyfg9gyyfg9gy_33d1904e.png')
     },
     {
       id: '4',
       title: 'Happy Birthday',
-      image: publicAsset('Gemini_Generated_Image_g9gyyfg9gyyfg9gy_33d1904e.png')
+      image: publicAsset('Gemini_Generated_Image_sshfhmsshfhmsshf_31952edb.png')
     },
     {
       id: '5',
       title: 'Happy Birthday',
-      image: publicAsset('Gemini_Generated_Image_sshfhmsshfhmsshf_31952edb.png')
+      image: publicAsset('Gemini_Generated_Image_gm35jxgm35jxgm35_a30ca806.png')
     },
     {
-      id: '7',
+      id: '6',
       title: 'Happy Birthday',
-      image: publicAsset('Gemini_Generated_Image_gm35jxgm35jxgm35_a30ca806.png')
+      image: publicAsset('Gemini_Generated_Image_vrvsytvrvsytvrvs_32f1cc88.png')
     },
     {
       id: '8',
@@ -144,11 +144,6 @@ Happy birthday, Jensi! 🌸
     },
     {
       id: '15',
-      title: 'Happy Birthday',
-      image: publicAsset('Gemini_Generated_Image_bwromwbwromwbwro_177f7b76.png')
-    },
-    {
-      id: '16',
       title: 'Happy Birthday',
       image: publicAsset('Gemini_Generated_Image_o1bo14o1bo14o1bo_2a5cf46f.png')
     }
