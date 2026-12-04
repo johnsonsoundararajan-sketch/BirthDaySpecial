@@ -2,6 +2,43 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "Congrats Calligraphy";
+  src: url("./assets/Fonts/congrats-calligraphy/Congrats Calligraphy - OTF.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jujutsu Kaisen";
+  src: url("./assets/Fonts/jujutsu-kaisen/Jujutsu Kaisen.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --font-site: "Congrats Calligraphy", cursive;
+  --font-hero: "Jujutsu Kaisen", cursive;
+  --font-size-hero: clamp(3.25rem, 8vw, 6.25rem);
+  --font-size-name: clamp(3.5rem, 7vw, 5.75rem);
+  --font-size-section: clamp(2.25rem, 4.2vw, 3.5rem);
+  --font-size-chapter: clamp(2rem, 3.6vw, 3.25rem);
+  --font-size-card: clamp(1.75rem, 2.7vw, 2.5rem);
+  --font-size-body: clamp(1.1875rem, 1.8vw, 1.5rem);
+  --font-size-small: clamp(1.0625rem, 1.4vw, 1.25rem);
+  --font-size-label: clamp(1rem, 1.3vw, 1.25rem);
+  --font-size-button: clamp(1.125rem, 1.55vw, 1.5rem);
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
 @layer utilities {
   .text-glow {
     text-shadow: 0 0 20px rgba(236, 72, 153, 0.5), 0 0 40px rgba(168, 85, 247, 0.3);
@@ -11,6 +48,265 @@
 /* Custom smooth scroll and scrollbar */
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-site);
+  font-size: var(--font-size-body);
+  line-height: 1.65;
+  letter-spacing: 0;
+  word-spacing: 0.01em;
+  overflow-wrap: break-word;
+}
+
+.font-ui,
+.font-name,
+.font-decorative,
+.font-anime,
+button {
+  font-family: var(--font-site);
+  letter-spacing: 0;
+}
+
+button,
+.button-copy {
+  font-family: var(--font-site);
+  font-size: var(--font-size-button);
+  line-height: 1.35;
+  letter-spacing: 0.005em;
+}
+
+.hero-heading {
+  font-family: var(--font-hero);
+  font-size: var(--font-size-hero);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+}
+
+.hero-name {
+  font-family: var(--font-hero);
+  font-size: var(--font-size-name);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.section-heading {
+  font-family: var(--font-site);
+  font-size: var(--font-size-section);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: 0.005em;
+  max-width: min(100%, 28ch);
+  margin-inline: auto;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.chapter-heading {
+  font-family: var(--font-site);
+  font-size: var(--font-size-chapter);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.card-heading {
+  font-family: 'Jujutsu Kaisen';
+  font-size: var(--font-size-card);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.body-copy {
+  font-family: var(--font-site);
+  font-size: var(--font-size-body);
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.small-copy {
+  font-family: var(--font-site);
+  font-size: var(--font-size-small);
+  line-height: 1.6;
+  letter-spacing: 0.005em;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.ui-label {
+  font-family: var(--font-site);
+  font-size: var(--font-size-label);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  max-width: 100%;
+  text-align: center;
+}
+
+.decorative-script {
+  font-family: var(--font-site);
+  font-size: clamp(2.25rem, 4vw, 3.375rem);
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.hero-subtitle {
+  font-family: var(--font-site);
+  font-size: var(--font-size-body);
+  line-height: 1.65;
+  letter-spacing: 0.01em;
+}
+
+@keyframes hero-background-drift {
+  from {
+    transform: scale(1.05) translate3d(-0.2%, 0, 0);
+  }
+  to {
+    transform: scale(1.08) translate3d(0.2%, -0.2%, 0);
+  }
+}
+
+.hero-background-motion {
+  animation: hero-background-drift 32s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes celebrate-heart-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes celebrate-heart-glow {
+  0%, 100% {
+    filter: drop-shadow(0 10px 18px rgba(255, 71, 126, 0.4));
+  }
+  50% {
+    filter: drop-shadow(0 14px 24px rgba(255, 71, 126, 0.55)) drop-shadow(0 0 12px rgba(139, 92, 246, 0.25));
+  }
+}
+
+@keyframes celebrate-heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.08);
+  }
+  72% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.celebrate-heart-float {
+  animation: celebrate-heart-float 4s ease-in-out infinite;
+}
+
+.celebrate-heart {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  width: clamp(155px, 40vw, 198px);
+  aspect-ratio: 1;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  background: url("./assets/images/heart-button.png") center / 125% no-repeat;
+  color: #fff;
+  cursor: pointer;
+  filter: drop-shadow(0 10px 18px rgba(255, 71, 126, 0.4));
+  animation: celebrate-heart-glow 2.8s ease-in-out infinite;
+  transition: transform 220ms ease, filter 220ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.celebrate-heart:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 15px 26px rgba(255, 71, 126, 0.58)) drop-shadow(0 0 14px rgba(139, 92, 246, 0.32));
+}
+
+.celebrate-heart:active {
+  animation: celebrate-heart-pop 350ms ease-out;
+}
+
+.celebrate-heart:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+  filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.9));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celebrate-heart-float,
+  .celebrate-heart {
+    animation: none;
+  }
+
+  .celebrate-heart {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-background-motion {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .music-control {
+    display: flex;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0;
+    gap: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border-color: rgba(255, 255, 255, 0.6);
+    background: linear-gradient(135deg, #ff69b4, #e83eae, #8b5cf6);
+    box-shadow: 0 6px 22px rgba(255, 105, 180, 0.45);
+    transform: scale(1);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .music-control__label,
+  .music-control__volume {
+    display: none;
+  }
+
+  .music-control .music-control__music-icon {
+    color: #fff;
+  }
+
+  .music-control:active {
+    transform: scale(0.94);
+  }
+}
+
+@media (hover: hover) and (max-width: 600px) {
+  .music-control:hover {
+    transform: scale(1.06);
+    box-shadow: 0 8px 26px rgba(139, 92, 246, 0.45);
+  }
 }
 
 ::-webkit-scrollbar {

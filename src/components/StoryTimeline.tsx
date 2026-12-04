@@ -12,15 +12,15 @@ export const StoryTimeline: React.FC = () => {
   };
 
   return (
-    <section className="py-24 px-6 bg-gradient-to-b from-pink-50 via-white to-pink-50 text-slate-800 relative">
+    <section className="relative bg-gradient-to-b from-white via-pink-50 to-pink-100 px-4 py-16 text-slate-800 sm:px-6 md:py-24">
       <div className="max-w-5xl mx-auto space-y-16">
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100 border border-pink-200 text-pink-700 text-xs font-semibold tracking-wider uppercase shadow-sm">
+          <div className="ui-label inline-flex items-center gap-2 rounded-full border border-pink-200 bg-pink-100 px-4 py-2 text-pink-700 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-pink-500" />
-            <span>CHAPTERS OF JOY</span>
+            <span>Chapters of joy</span>
           </div>
-          <h2 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900">
-            Every Beautiful Story Has Its Own Chapters
+          <h2 className="section-heading text-slate-900">
+            Every beautiful story has its own chapters
           </h2>
         </div>
 
@@ -32,7 +32,7 @@ export const StoryTimeline: React.FC = () => {
               <div 
                 key={chapter.id}
                 onClick={() => toggleFadeReveal(chapter.id)}
-                className="group bg-white/90 backdrop-blur-md p-8 rounded-3xl shadow-xl border border-pink-200 flex flex-col md:flex-row gap-8 items-center cursor-pointer hover:shadow-2xl transition-all duration-500 relative overflow-hidden"
+                className="group relative flex flex-col items-center gap-6 rounded-3xl border border-pink-200 bg-white/90 p-5 shadow-xl backdrop-blur-md transition-all duration-500 hover:shadow-2xl sm:gap-8 sm:p-8 md:flex-row"
               >
                 {/* Sakura Fade Reveal Image Container (1:1 aspect ratio, full picture visible) */}
                 <div className="w-full md:w-1/2 overflow-hidden rounded-2xl shadow-md aspect-square bg-pink-950 flex items-center justify-center relative">
@@ -46,24 +46,24 @@ export const StoryTimeline: React.FC = () => {
                   {!isRevealed && (
                     <div className="absolute inset-0 bg-gradient-to-tr from-pink-500/40 via-purple-500/30 to-rose-400/40 backdrop-blur-xs flex flex-col items-center justify-center text-white text-center p-4 transition-opacity group-hover:opacity-90">
                       <Heart className="w-10 h-10 mb-2 text-yellow-300 fill-yellow-300 animate-bounce" />
-                      <span className="font-bold text-sm tracking-wide">🌸 Click for Sakura Fade Reveal</span>
+                      <span className="small-copy font-semibold">🌸 Click for sakura fade reveal</span>
                     </div>
                   )}
                 </div>
 
                 {/* Chapter Info: Title and Happy Words only */}
                 <div className="w-full md:w-1/2 space-y-4 text-center md:text-left">
-                  <div className="inline-block px-3.5 py-1 rounded-full bg-pink-100 text-pink-700 text-xs font-bold tracking-wider uppercase">
+                  <div className="ui-label inline-block rounded-full bg-pink-100 px-3.5 py-1.5 text-pink-700">
                     {chapter.number}
                   </div>
-                  <h3 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
+                  <h3 className="chapter-heading text-slate-900">
                     {chapter.title}
                   </h3>
-                  <p className="text-slate-600 text-sm md:text-base leading-relaxed italic">
+                  <p className="body-copy italic text-slate-600">
                     "{chapter.description}"
                   </p>
-                  <div className="pt-2 text-xs text-pink-500 font-semibold">
-                    {isRevealed ? '✨ Chapter Unveiled' : '👆 Click card to reveal'}
+                  <div className="small-copy pt-2 font-semibold text-pink-500">
+                    {isRevealed ? '✨ Chapter unveiled' : '👆 Click card to reveal'}
                   </div>
                 </div>
               </div>

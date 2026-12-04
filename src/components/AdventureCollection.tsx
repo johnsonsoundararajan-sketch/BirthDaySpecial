@@ -30,25 +30,25 @@ export const AdventureCollection: React.FC = () => {
   };
 
   return (
-    <section className="py-24 px-4 bg-gradient-to-b from-pink-50 via-white to-pink-50 text-slate-800 relative overflow-hidden">
+    <section className="relative overflow-hidden bg-gradient-to-b from-white via-pink-50 to-pink-100 px-4 py-16 text-slate-800 md:py-24">
       {/* Background ambient glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-pink-200/40 rounded-full blur-3xl pointer-events-none"></div>
 
       <div className="max-w-6xl mx-auto space-y-12 relative z-10">
         {/* Header */}
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100 border border-pink-200 text-pink-700 text-xs font-semibold tracking-wider uppercase shadow-sm">
+          <div className="ui-label inline-flex items-center gap-2 rounded-full border border-pink-200 bg-pink-100 px-4 py-2 text-pink-700 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-pink-500" />
-            <span>ANIME ADVENTURE CHAPTERS</span>
+            <span>Anime adventure chapters</span>
           </div>
-          <h2 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900">
-            Your Very Own Adventures
+          <h2 className="section-heading text-slate-900">
+            Your very own adventures
           </h2>
         </div>
 
         {/* 3D Coverflow Carousel Container */}
         <div 
-          className="relative h-[560px] md:h-[620px] flex items-center justify-center select-none"
+          className="relative flex h-[560px] items-center justify-center select-none md:h-[620px]"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
           onMouseDown={handleTouchStart}
@@ -100,8 +100,8 @@ export const AdventureCollection: React.FC = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-90 pointer-events-none rounded-3xl"></div>
 
                   {/* Title on Card */}
-                  <div className="absolute bottom-0 inset-x-0 p-5 text-center space-y-1 z-10">
-                    <h3 className="text-base md:text-lg font-bold text-white drop-shadow-md">
+                  <div className="absolute bottom-0 inset-x-0 z-10 space-y-1 p-4 text-center sm:p-5">
+                    <h3 className="card-heading text-white drop-shadow-md">
                       {item.title}
                     </h3>
                   </div>

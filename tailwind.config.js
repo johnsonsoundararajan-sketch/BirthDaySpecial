@@ -6,6 +6,14 @@ export default {
   ],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Congrats Calligraphy', 'cursive'],
+        serif: ['Congrats Calligraphy', 'cursive'],
+        ui: ['Congrats Calligraphy', 'cursive'],
+        name: ['Congrats Calligraphy', 'cursive'],
+        decorative: ['Congrats Calligraphy', 'cursive'],
+        anime: ['Congrats Calligraphy', 'cursive'],
+      },
       animation: {
         'bounce-slow': 'bounce 3s infinite',
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',

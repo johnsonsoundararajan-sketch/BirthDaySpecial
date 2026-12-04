@@ -16,17 +16,17 @@ export const BirthdaySurprise: React.FC = () => {
   };
 
   return (
-    <section className="py-24 px-6 bg-gradient-to-b from-pink-50 via-white to-pink-50 text-slate-800 relative overflow-hidden">
+    <section className="relative bg-gradient-to-b from-white via-pink-50 to-pink-100 px-4 py-16 text-slate-800 sm:px-6 md:py-24">
       <div className="max-w-3xl mx-auto text-center space-y-12">
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100 border border-pink-200 text-pink-700 text-xs font-semibold tracking-wider uppercase shadow-sm">
+          <div className="ui-label inline-flex items-center gap-2 rounded-full border border-pink-200 bg-pink-100 px-4 py-2 text-pink-700 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-pink-500" />
-            <span>THE GRAND FINALE SURPRISE</span>
+            <span>The grand finale surprise</span>
           </div>
-          <h2 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900">
-            One Last Surprise...
+          <h2 className="section-heading text-slate-900">
+            One last surprise...
           </h2>
-          <p className="text-slate-600 text-sm md:text-base">
+          <p className="body-copy text-slate-600">
             Click the magical Japanese gift card below to reveal your final birthday blessing!
           </p>
         </div>
@@ -34,7 +34,7 @@ export const BirthdaySurprise: React.FC = () => {
         {!isOpened ? (
           <div 
             onClick={handleOpenGift}
-            className="group cursor-pointer relative max-w-lg mx-auto p-10 md:p-14 bg-gradient-to-tr from-pink-500 via-purple-600 to-indigo-600 text-white rounded-[32px] shadow-[0_20px_50px_rgba(236,72,153,0.3)] hover:shadow-[0_25px_60px_rgba(236,72,153,0.4)] hover:scale-105 transition-all duration-500 border border-purple-300/40 backdrop-blur-md overflow-hidden"
+            className="font-ui group relative mx-auto max-w-lg cursor-pointer overflow-hidden rounded-[32px] border border-purple-300/40 bg-gradient-to-tr from-pink-500 via-purple-600 to-indigo-600 p-6 text-white shadow-[0_20px_50px_rgba(236,72,153,0.3)] backdrop-blur-md transition-all duration-500 hover:scale-105 hover:shadow-[0_25px_60px_rgba(236,72,153,0.4)] sm:p-10 md:p-14"
           >
             {/* Background glowing particles & golden sparkles */}
             <div className="absolute top-4 right-4 w-10 h-10 bg-yellow-400 rounded-full flex items-center justify-center text-slate-900 shadow-lg animate-bounce">
@@ -51,24 +51,24 @@ export const BirthdaySurprise: React.FC = () => {
             </div>
 
             <div className="space-y-2 relative z-10">
-              <h3 className="text-2xl md:text-3xl font-black tracking-tight text-yellow-300 drop-shadow">
-                Unwrap the Magic ✨
+              <h3 className="card-heading text-yellow-300 drop-shadow">
+                Unwrap the magic ✨
               </h3>
-              <p className="text-xs md:text-sm text-pink-100 font-medium">
+              <p className="small-copy text-pink-100 font-medium">
                 Prepared with love for {birthdayConfig.recipientName}
               </p>
             </div>
           </div>
         ) : (
-          <div className="bg-white p-8 md:p-12 rounded-[32px] shadow-2xl border border-pink-200 space-y-6 animate-fade-in text-center max-w-xl mx-auto">
+          <div className="mx-auto max-w-xl space-y-6 rounded-[32px] border border-pink-200 bg-white p-6 text-center shadow-2xl animate-fade-in sm:p-8 md:p-12">
             <div className="w-16 h-16 bg-pink-100 text-pink-600 rounded-full flex items-center justify-center mx-auto shadow-inner text-3xl animate-bounce">
               🌸
             </div>
-            <div className="flex items-center justify-center gap-2 text-pink-600 text-xs font-bold tracking-widest uppercase">
+            <div className="ui-label flex items-center justify-center gap-2 text-pink-600">
               <PartyPopper className="w-4 h-4" />
-              <span>Surprise Unwrapped Successfully!</span>
+              <span>Surprise unwrapped successfully!</span>
             </div>
-            <p className="font-serif text-lg md:text-2xl text-slate-800 leading-relaxed italic">
+            <p className="body-copy text-slate-800 italic">
               "{birthdayConfig.finalSurpriseMessage}"
             </p>
             <div className="pt-4 flex justify-center">
@@ -76,9 +76,9 @@ export const BirthdaySurprise: React.FC = () => {
                 onClick={() => {
                   confetti({ particleCount: 150, spread: 100, origin: { y: 0.6 } });
                 }}
-                className="bg-gradient-to-r from-pink-500 to-purple-600 text-white font-bold px-6 py-3 rounded-full text-xs shadow-lg hover:opacity-95 transition"
+                className="rounded-full bg-gradient-to-r from-pink-500 to-purple-600 px-6 py-3 font-bold text-white shadow-lg transition hover:opacity-95"
               >
-                🎉 Launch More Fireworks!
+                🎉 Launch more fireworks!
               </button>
             </div>
           </div>
